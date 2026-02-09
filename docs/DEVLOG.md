@@ -26,3 +26,13 @@
 - 结果：PASS/FAIL
 - 迭代计数：1/5
 - 备注：
+
+### M1 技术栈与项目骨架（IN PROGRESS）
+- 目标：Next.js(typescript, app router) 骨架跑通 + health check
+- 变更：create-next-app → web/ 子目录；新增 /api/health
+- 测试：
+  - [x] npm run build
+  - [x] npm run dev (port 3005) + curl / 200
+  - [x] curl /api/health 返回 ok
+- 结果：PASS
+- 迭代计数：1/5

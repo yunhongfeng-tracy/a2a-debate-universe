@@ -16,3 +16,19 @@
 - 模块：repo
 - 用例：目录结构、文档存在
 - 结论：PASS
+
+- 时间：2026-02-09
+- 模块：M1 web skeleton
+- 用例：next build
+- 预期：exit 0
+- 实际：PASS
+- 结论：PASS
+- 证据：`npm run build`
+
+- 时间：2026-02-09
+- 模块：M1 web skeleton
+- 用例：health endpoint
+- 预期：GET /api/health 返回 {ok:true}
+- 实际：PASS
+- 结论：PASS
+- 证据：curl http://127.0.0.1:3005/api/health
