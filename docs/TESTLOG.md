@@ -64,3 +64,11 @@
 - 实际：PASS
 - 结论：PASS
 - 证据：HTTP e2e 脚本输出匹配文本
+
+- 时间：2026-02-09
+- 模块：M3 advance multi-round
+- 用例：同一房间推进 6 次（正反各3轮）
+- 预期：正方 stub 第1-3轮各出现一次；反方 stub 第1-3轮各出现一次；无 500
+- 实际：PASS（修复 judge 消息唯一约束冲突后）
+- 结论：PASS
+- 证据：HTTP 脚本输出 pro1-3 ok, con1-3 ok

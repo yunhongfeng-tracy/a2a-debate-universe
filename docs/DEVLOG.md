@@ -68,3 +68,10 @@
   - [x] e2e (dev): seed → create room → advance → room page shows stub text
 - 结果：PASS
 - 迭代计数：1/5
+
+### M3 修复：推进回合偶发 500（PASS）
+- 问题：推进第2/4/6次时返回 500，Prisma 报 P2002 unique constraint (roomId, turnIndex, side)
+- 原因：同一 turnIndex 下，正反双方都在生成 side=judge 的裁判消息，导致 judge 重复
+- 修复：裁判消息 side 改为 judge_pro / judge_con
+- 测试：推进 6 次，无 500，正反各 3 轮 ok
+- 迭代计数：1/5

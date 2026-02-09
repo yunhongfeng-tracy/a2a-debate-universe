@@ -46,8 +46,8 @@ export async function POST(_: Request, ctx: { params: Promise<{ id: string }> })
     data: {
       roomId: id,
       turnIndex: nextTurnIndex,
-      side: "judge",
-      content: "裁判（stub）本回合点评",
+      side: `judge_${nextSide}`,
+      content: `裁判（stub）点评：针对 ${nextSide === "pro" ? "正方" : "反方"}`,
       scoreJson: stubJudgeScore() as any,
     },
   });

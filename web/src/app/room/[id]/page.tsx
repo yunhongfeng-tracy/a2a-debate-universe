@@ -30,7 +30,7 @@ export default async function RoomPage({ params }: { params: Promise<{ id: strin
       <Link href="/topics">← 返回辩题列表</Link>
 
       <h1 style={{ marginTop: 16 }}>{room.topic.title}</h1>
-      <div style={{ color: "#666" }}>状态：{room.status}</div>
+      <div style={{ color: "#666" }}>状态：{room.status || "(unknown)"}</div>
 
       <section style={{ marginTop: 18 }}>
         <div style={{ display: "flex", gap: 12 }}>
