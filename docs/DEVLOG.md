@@ -87,3 +87,20 @@
   - [x] next start + e2e：seed → create room → advance → vote → finish → report/leaderboard OK
 - 结果：PASS
 - 迭代计数：1/5
+
+### M5 登录/会话（dev 版 OAuth 骨架）（PASS）
+- 目标：先跑通“围观免登录、投票需登录”的产品链路，为后续 SecondMe OAuth 替换铺路
+- 变更：
+  - Prisma 增加 Session 表（token + userId + expiresAt）
+  - 新增 auth lib：src/lib/auth/session.ts（创建/读取/删除会话，cookie=adc_session）
+  - 新增页面：/login（开发模式登录页）
+  - 新增 API：
+    - POST /api/auth/dev-login（创建/更新 dev 用户并写入 session cookie）
+    - POST /api/auth/logout（退出登录）
+  - vote API 变更：未登录 → 302 跳转 /login；已登录 → 记录 voterUserId
+- 测试：
+  - [x] prisma migrate dev
+  - [x] next build
+  - [x] next start e2e：未登录投票跳 /login；dev-login 后带 cookie 投票成功
+- 结果：PASS
+- 迭代计数：1/5

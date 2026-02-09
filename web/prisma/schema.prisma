@@ -17,10 +17,25 @@ model User {
   agentProfile   Json?
   createdAt      DateTime @default(now())
 
+  sessions Session[]
+
   proRooms       DebateRoom[]    @relation("ProUser")
   conRooms       DebateRoom[]    @relation("ConUser")
   votes          Vote[]
   highlightLikes HighlightLike[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([expiresAt])
 }
 
 model DebateTopic {

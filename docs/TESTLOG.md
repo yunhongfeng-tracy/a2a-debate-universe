@@ -88,3 +88,11 @@
 - 实际：PASS
 - 结论：PASS
 - 证据：next start 下 curl /leaderboard grep 排行榜
+
+- 时间：2026-02-09
+- 模块：M5 auth session
+- 用例：投票必须登录
+- 预期：未登录 POST /vote 跳转 /login；登录后带 cookie 投票成功
+- 实际：PASS
+- 结论：PASS
+- 证据：e2e 脚本输出 vote_without_login:redirect_ok / vote_with_login:ok
