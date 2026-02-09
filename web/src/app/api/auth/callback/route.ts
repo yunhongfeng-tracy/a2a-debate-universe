@@ -55,54 +55,66 @@ async function fetchSecondMeUserInfo(accessToken: string) {
 }
 
 export async function GET(req: Request) {
-  const { searchParams } = new URL(req.url);
-  const code = searchParams.get("code");
-  const state = searchParams.get("state");
+  try {
+    const { searchParams } = new URL(req.url);
+    const code = searchParams.get("code");
+    const state = searchParams.get("state");
 
-  if (!code) return NextResponse.json({ ok: false, error: "Missing code" }, { status: 400 });
+    if (!code) return NextResponse.json({ ok: false, error: "Missing code" }, { status: 400 });
 
-  const jar = await cookies();
-  const expectedState = jar.get(STATE_COOKIE)?.value;
-  jar.set({ name: STATE_COOKIE, value: "", path: "/", expires: new Date(0) });
+    const jar = await cookies();
+    const expectedState = jar.get(STATE_COOKIE)?.value;
+    jar.set({ name: STATE_COOKIE, value: "", path: "/", expires: new Date(0) });
 
-  if (!state || !expectedState || state !== expectedState) {
-    return NextResponse.json({ ok: false, error: "Invalid state" }, { status: 400 });
-  }
+    if (!state || !expectedState || state !== expectedState) {
+      return NextResponse.json({ ok: false, error: "Invalid state" }, { status: 400 });
+    }
 
-  // If endpoints not configured yet, fail clearly
-  if (!process.env.SECONDME_TOKEN_URL || !process.env.SECONDME_AUTHORIZE_URL) {
+    // If endpoints not configured yet, fail clearly
+    if (!process.env.SECONDME_TOKEN_URL || !process.env.SECONDME_AUTHORIZE_URL) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "SecondMe OAuth endpoints not configured. Please set SECONDME_AUTHORIZE_URL and SECONDME_TOKEN_URL.",
+        },
+        { status: 500 }
+      );
+    }
+
+    const tokenResp = await exchangeCodeForToken(code);
+
+    if ((tokenResp as any).code !== 0) {
+      return NextResponse.json({ ok: false, error: "Token exchange non-zero code", tokenResp }, { status: 502 });
+    }
+
+    const accessToken = tokenResp.data.accessToken;
+    const info = await fetchSecondMeUserInfo(accessToken);
+
+    if (info.code !== 0) {
+      return NextResponse.json({ ok: false, error: "SecondMe returned non-zero code", info }, { status: 502 });
+    }
+
+    const secondmeUserId = info.data.userId;
+    const displayName = info.data.name || `SecondMe-${secondmeUserId}`;
+
+    const user = await prisma.user.upsert({
+      where: { secondmeUserId },
+      update: { displayName },
+      create: { secondmeUserId, displayName },
+    });
+
+    await createSessionForUser(user.id);
+
+    return NextResponse.redirect(new URL("/topics", new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000")));
+  } catch (e: any) {
     return NextResponse.json(
       {
         ok: false,
-        error: "SecondMe OAuth endpoints not configured. Please set SECONDME_AUTHORIZE_URL and SECONDME_TOKEN_URL.",
+        error: "Callback failed",
+        message: e?.message || String(e),
       },
       { status: 500 }
     );
   }
-
-  const tokenResp = await exchangeCodeForToken(code);
-
-  if ((tokenResp as any).code !== 0) {
-    return NextResponse.json({ ok: false, error: "Token exchange non-zero code", tokenResp }, { status: 502 });
-  }
-
-  const accessToken = tokenResp.data.accessToken;
-  const info = await fetchSecondMeUserInfo(accessToken);
-
-  if (info.code !== 0) {
-    return NextResponse.json({ ok: false, error: "SecondMe returned non-zero code", info }, { status: 502 });
-  }
-
-  const secondmeUserId = info.data.userId;
-  const displayName = info.data.name || `SecondMe-${secondmeUserId}`;
-
-  const user = await prisma.user.upsert({
-    where: { secondmeUserId },
-    update: { displayName },
-    create: { secondmeUserId, displayName },
-  });
-
-  await createSessionForUser(user.id);
-
-  return NextResponse.redirect(new URL("/topics", new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000")));
 }
