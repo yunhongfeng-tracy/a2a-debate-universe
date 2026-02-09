@@ -121,3 +121,10 @@
 - 测试：npm run build
 - 结果：PASS（端点未配置时会返回清晰错误，不会静默失败）
 - 迭代计数：1/5
+
+### M6 更新：填入 OAuth2 端点（PASS）
+- 来源：OAuth2 集成指南 https://develop-docs.second.me/zh/docs/authentication/oauth2
+- Authorize：https://go.second.me/oauth/
+- Token(code)：https://app.mindos.com/gate/lab/api/oauth/token/code
+- 同步修正：token 响应结构为 {code:0,data:{accessToken}}（与 v0 不同）
+- 测试：/api/auth/secondme/start 跳转参数与 cookie 校验通过

@@ -35,7 +35,7 @@ async function exchangeCodeForToken(code: string) {
     throw new Error(`Token exchange failed: ${res.status} ${text}`);
   }
 
-  return res.json() as Promise<{ access_token: string; token_type?: string; expires_in?: number }>;
+  return res.json() as Promise<{ code: number; data: { accessToken: string; refreshToken?: string; tokenType?: string; expiresIn?: number; scope?: string[] } }>;
 }
 
 async function fetchSecondMeUserInfo(accessToken: string) {
@@ -80,8 +80,14 @@ export async function GET(req: Request) {
     );
   }
 
-  const token = await exchangeCodeForToken(code);
-  const info = await fetchSecondMeUserInfo(token.access_token);
+  const tokenResp = await exchangeCodeForToken(code);
+
+  if ((tokenResp as any).code !== 0) {
+    return NextResponse.json({ ok: false, error: "Token exchange non-zero code", tokenResp }, { status: 502 });
+  }
+
+  const accessToken = tokenResp.data.accessToken;
+  const info = await fetchSecondMeUserInfo(accessToken);
 
   if (info.code !== 0) {
     return NextResponse.json({ ok: false, error: "SecondMe returned non-zero code", info }, { status: 502 });

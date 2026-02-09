@@ -96,3 +96,11 @@
 - 实际：PASS
 - 结论：PASS
 - 证据：e2e 脚本输出 vote_without_login:redirect_ok / vote_with_login:ok
+
+- 时间：2026-02-09
+- 模块：M6 secondme oauth
+- 用例：start 生成授权跳转
+- 预期：302/307 跳转到 https://go.second.me/oauth/；参数包含 client_id/redirect_uri/response_type=code/state；并设置 secondme_oauth_state cookie
+- 实际：PASS
+- 结论：PASS
+- 证据：脚本输出 redirect_to=go.second.me/oauth/?... + cookie 存在
