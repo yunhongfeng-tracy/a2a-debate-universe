@@ -128,3 +128,9 @@
 - Token(code)：https://app.mindos.com/gate/lab/api/oauth/token/code
 - 同步修正：token 响应结构为 {code:0,data:{accessToken}}（与 v0 不同）
 - 测试：/api/auth/secondme/start 跳转参数与 cookie 校验通过
+
+### M7 部署准备（Vercel）（IN PROGRESS）
+- 目标：部署到 Vercel，拿到 HTTPS 域名跑通 OAuth
+- 变更：新增 docs/DEPLOY_VERSEL.md（部署步骤与环境变量清单）
+- 测试：无（文档变更）
+- 迭代计数：1/5
