@@ -1,0 +1,12 @@
+.DS_Store
+
+# secrets
+.secrets/
+
+# local env
+web/.env.local
+web/.env.*.local
+
+# build
+web/.next/
+web/node_modules/
