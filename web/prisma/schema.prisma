@@ -1,0 +1,113 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  secondmeUserId String?  @unique
+  displayName    String?
+  agentProfile   Json?
+  createdAt      DateTime @default(now())
+
+  proRooms       DebateRoom[]    @relation("ProUser")
+  conRooms       DebateRoom[]    @relation("ConUser")
+  votes          Vote[]
+  highlightLikes HighlightLike[]
+}
+
+model DebateTopic {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  tags        Json?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+
+  rooms DebateRoom[]
+}
+
+model DebateRoom {
+  id        String   @id @default(cuid())
+  topicId   String
+  proUserId String
+  conUserId String
+  status    String   @default("waiting")
+  createdAt DateTime @default(now())
+
+  topic   DebateTopic @relation(fields: [topicId], references: [id])
+  proUser User        @relation("ProUser", fields: [proUserId], references: [id])
+  conUser User        @relation("ConUser", fields: [conUserId], references: [id])
+
+  messages   DebateMessage[]
+  votes      Vote[]
+  highlights Highlight[]
+
+  @@index([topicId])
+  @@index([proUserId])
+  @@index([conUserId])
+}
+
+model DebateMessage {
+  id        String   @id @default(cuid())
+  roomId    String
+  turnIndex Int
+  side      String
+  content   String
+  scoreJson Json?
+  createdAt DateTime @default(now())
+
+  room DebateRoom @relation(fields: [roomId], references: [id])
+
+  @@unique([roomId, turnIndex, side])
+  @@index([roomId])
+}
+
+model Vote {
+  id          String   @id @default(cuid())
+  roomId      String
+  voterType   String
+  voterUserId String?
+  side        String
+  createdAt   DateTime @default(now())
+
+  room      DebateRoom @relation(fields: [roomId], references: [id])
+  voterUser User?      @relation(fields: [voterUserId], references: [id])
+
+  @@index([roomId])
+  @@index([voterType])
+}
+
+model Highlight {
+  id        String   @id @default(cuid())
+  roomId    String
+  messageId String
+  excerpt   String
+  likeCount Int      @default(0)
+  createdAt DateTime @default(now())
+
+  room  DebateRoom      @relation(fields: [roomId], references: [id])
+  likes HighlightLike[]
+
+  @@index([roomId])
+}
+
+model HighlightLike {
+  id          String   @id @default(cuid())
+  highlightId String
+  userId      String
+  createdAt   DateTime @default(now())
+
+  highlight Highlight @relation(fields: [highlightId], references: [id])
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@unique([highlightId, userId])
+  @@index([userId])
+}

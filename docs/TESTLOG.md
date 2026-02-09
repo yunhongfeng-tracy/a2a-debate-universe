@@ -32,3 +32,19 @@
 - 实际：PASS
 - 结论：PASS
 - 证据：curl http://127.0.0.1:3005/api/health
+
+- 时间：2026-02-09
+- 模块：M2 prisma
+- 用例：migrate + smoke test
+- 预期：迁移成功；smoke test 输出 {ok:true}
+- 实际：PASS（{ok:true,"debateTopicCount":0}）
+- 结论：PASS
+- 证据：`npx prisma migrate dev` + `node scripts/prisma-smoke-test.mjs`
+
+- 时间：2026-02-09
+- 模块：M2 prisma
+- 用例：next build
+- 预期：build 通过
+- 实际：PASS
+- 结论：PASS
+- 证据：`npm run build`

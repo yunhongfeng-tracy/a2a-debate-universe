@@ -36,3 +36,19 @@
   - [x] curl /api/health 返回 ok
 - 结果：PASS
 - 迭代计数：1/5
+
+### M2 数据库（Prisma + SQLite）（PASS）
+- 目标：引入数据库层，完成 schema + migrate + smoke test
+- 变更：
+  - web/ 引入 prisma@6 + @prisma/client@6（Prisma v7 在当前 Next/Turbopack 环境下触发 client-engine adapter 要求，先降级以保证稳定）
+  - 新增 prisma/schema.prisma（User/Topic/Room/Message/Vote/Highlight）
+  - 新增 web/.env（DATABASE_URL=file:./dev.db）
+  - 新增 web/scripts/prisma-smoke-test.mjs
+  - 移除 prisma.config.ts（会被 Next 编译且导致类型报错；Prisma v6 不需要）
+- 测试：
+  - [x] npx prisma generate
+  - [x] npx prisma migrate dev
+  - [x] node scripts/prisma-smoke-test.mjs 输出 ok
+  - [x] npm run build
+- 结果：PASS
+- 迭代计数：3/5
