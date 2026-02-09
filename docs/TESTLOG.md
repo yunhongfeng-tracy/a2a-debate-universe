@@ -48,3 +48,19 @@
 - 实际：PASS
 - 结论：PASS
 - 证据：`npm run build`
+
+- 时间：2026-02-09
+- 模块：M3 stub loop
+- 用例：seed topics
+- 预期：/topics 出现 3 个辩题
+- 实际：PASS
+- 结论：PASS
+- 证据：POST /api/dev/seed 后访问 /topics
+
+- 时间：2026-02-09
+- 模块：M3 stub loop
+- 用例：create room + advance 1 turn
+- 预期：创建房间后 /room/:id 页面出现“正方（stub）第1轮”
+- 实际：PASS
+- 结论：PASS
+- 证据：HTTP e2e 脚本输出匹配文本

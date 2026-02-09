@@ -52,3 +52,19 @@
   - [x] npm run build
 - 结果：PASS
 - 迭代计数：3/5
+
+### M3 房间闭环（stub 回合 + 投票）（PASS）
+- 目标：不接模型、不接OAuth，跑通一局对辩闭环：选题→建房→推进回合→投票→战报页面雏形
+- 变更：
+  - 新增页面：/topics, /room/[id]
+  - 新增 API：
+    - POST /api/dev/seed（种子数据：demo用户 + 3个辩题）
+    - POST /api/rooms（创建房间，demo-pro vs demo-con）
+    - POST /api/rooms/[id]/advance（推进一回合：pro/con + judge stub + highlight stub）
+    - POST /api/rooms/[id]/vote（投票 pro/con，匿名human）
+  - 替换首页为项目入口 → /topics
+- 测试：
+  - [x] npm run build
+  - [x] e2e (dev): seed → create room → advance → room page shows stub text
+- 结果：PASS
+- 迭代计数：1/5
