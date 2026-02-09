@@ -72,3 +72,19 @@
 - 实际：PASS（修复 judge 消息唯一约束冲突后）
 - 结论：PASS
 - 证据：HTTP 脚本输出 pro1-3 ok, con1-3 ok
+
+- 时间：2026-02-09
+- 模块：M4 report/leaderboard
+- 用例：战报页渲染
+- 预期：/report/:id 页面包含“战报”
+- 实际：PASS
+- 结论：PASS
+- 证据：next start 下 curl /report/:id grep 战报
+
+- 时间：2026-02-09
+- 模块：M4 report/leaderboard
+- 用例：排行榜渲染
+- 预期：/leaderboard 页面包含“排行榜”
+- 实际：PASS
+- 结论：PASS
+- 证据：next start 下 curl /leaderboard grep 排行榜

@@ -33,7 +33,7 @@ export default async function RoomPage({ params }: { params: Promise<{ id: strin
       <div style={{ color: "#666" }}>状态：{room.status || "(unknown)"}</div>
 
       <section style={{ marginTop: 18 }}>
-        <div style={{ display: "flex", gap: 12 }}>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <form action={`/api/rooms/${room.id}/advance`} method="post">
             <button type="submit">推进下一回合（stub）</button>
           </form>
@@ -45,6 +45,10 @@ export default async function RoomPage({ params }: { params: Promise<{ id: strin
             <input type="hidden" name="side" value="con" />
             <button type="submit">投票 反方（{conVotes}）</button>
           </form>
+          <form action={`/api/rooms/${room.id}/finish`} method="post">
+            <button type="submit">生成战报（finish）</button>
+          </form>
+          <Link href={`/report/${room.id}`}>查看战报页</Link>
         </div>
       </section>
 

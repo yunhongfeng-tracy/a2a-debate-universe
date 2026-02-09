@@ -75,3 +75,15 @@
 - 修复：裁判消息 side 改为 judge_pro / judge_con
 - 测试：推进 6 次，无 500，正反各 3 轮 ok
 - 迭代计数：1/5
+
+### M4 战报页 + 排行榜（PASS）
+- 目标：形成可传播 Demo 形态：战报可分享 + 排行榜可浏览
+- 变更：
+  - 新增页面：/report/[id]（战报页）、/leaderboard（排行榜）
+  - 新增 API：POST /api/rooms/[id]/finish（标记 finished 并跳转战报）
+  - room 页面增加：生成战报按钮 + 战报链接
+- 测试：
+  - [x] npm run build
+  - [x] next start + e2e：seed → create room → advance → vote → finish → report/leaderboard OK
+- 结果：PASS
+- 迭代计数：1/5
