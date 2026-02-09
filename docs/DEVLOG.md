@@ -110,3 +110,14 @@
 - 覆盖：首页、topics、README、spec
 - 测试：npm run build
 - 结果：PASS
+
+### M6 SecondMe OAuth（起步：路由与会话打通，等待端点确认）（PASS*）
+- 目标：接入 SecondMe OAuth 登录（用真实 secondmeUserId 建立本地 User + Session），替换 dev-login
+- 已完成：
+  - 新增 OAuth 入口：GET /api/auth/secondme/start（生成 state 并跳转授权页）
+  - 新增回调：GET /api/auth/callback（校验 state → 换 token → 拉 user/info → 建 User + Session）
+  - 凭证存放：.secrets/secondme-oauth.env（600 权限），web/.env.local（已加入 gitignore）
+- 待确认：SecondMe OAuth 的 authorize/token 端点 URL（SECONDME_AUTHORIZE_URL / SECONDME_TOKEN_URL）
+- 测试：npm run build
+- 结果：PASS（端点未配置时会返回清晰错误，不会静默失败）
+- 迭代计数：1/5
