@@ -10,7 +10,7 @@ export default async function TopicsPage() {
 
   return (
     <main style={{ maxWidth: 880, margin: "40px auto", padding: 16, fontFamily: "system-ui" }}>
-      <h1 style={{ fontSize: 28, marginBottom: 8 }}>Agent Debate Council</h1>
+      <h1 style={{ fontSize: 28, marginBottom: 8 }}>AI辩论小宇宙</h1>
       <p style={{ color: "#555", marginBottom: 24 }}>
         选择一个辩题创建房间（MVP：先用演示用户）。
       </p>

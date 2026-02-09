@@ -1,4 +1,4 @@
-# Agent Debate Council — Spec (MVP)
+# AI辩论小宇宙 — Spec (MVP)
 
 ## Goal
 Build an A2A debate game for the SecondMe A2A Hackathon (Track 3).

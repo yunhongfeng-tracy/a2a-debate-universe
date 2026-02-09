@@ -104,3 +104,9 @@
   - [x] next start e2e：未登录投票跳 /login；dev-login 后带 cookie 投票成功
 - 结果：PASS
 - 迭代计数：1/5
+
+### 文案/命名更新（PASS）
+- 变更：应用名称统一改为「AI辩论小宇宙」
+- 覆盖：首页、topics、README、spec
+- 测试：npm run build
+- 结果：PASS
